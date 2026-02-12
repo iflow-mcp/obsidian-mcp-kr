@@ -1,0 +1,105 @@
+2026-02-12 01:01:30,920 - INFO - 🚀 启动MCP服务器: node data/8308/build/main.js /root/test-obsidian-vault
+2026-02-12 01:01:32,924 - INFO - ✅ MCP服务器启动成功
+2026-02-12 01:01:32,924 - INFO - 📤 发送请求: initialize
+2026-02-12 01:01:32,929 - INFO - 📥 收到响应: 1
+2026-02-12 01:01:32,929 - INFO - ✅ 初始化成功
+2026-02-12 01:01:32,929 - INFO - 📤 发送请求: tools/list
+2026-02-12 01:01:32,931 - INFO - 📥 收到响应: 2
+2026-02-12 01:01:32,931 - INFO - 🛠️  成功获取到 11 个工具:
+2026-02-12 01:01:32,931 - INFO -    1. create-note
+2026-02-12 01:01:32,931 - INFO -       描述: Create a new note in the specified vault with markdown content.
+
+Examples:
+- Root note: { "vault": "vault1", "filename": "note.md" }
+- Subfolder note: { "vault": "vault2", "filename": "note.md", "folder": "journal/2024" }
+- INCORRECT: { "filename": "journal/2024/note.md" } (don't put path in filename)
+2026-02-12 01:01:32,931 - INFO -       参数: ['vault', 'filename', 'content', 'folder']
+2026-02-12 01:01:32,931 - INFO - 
+2026-02-12 01:01:32,931 - INFO -    2. list-available-vaults
+2026-02-12 01:01:32,931 - INFO -       描述: Lists all available vaults that can be used with other tools
+2026-02-12 01:01:32,931 - INFO -       参数: []
+2026-02-12 01:01:32,931 - INFO - 
+2026-02-12 01:01:32,931 - INFO -    3. edit-note
+2026-02-12 01:01:32,931 - INFO -       描述: Edit an existing note in the specified vault.
+
+    There is a limited and discrete list of supported operations:
+    - append: Appends content to the end of the note
+    - prepend: Prepends content to the beginning of the note
+    - replace: Replaces the entire content of the note
+
+Examples:
+- Root note: { "vault": "vault1", "filename": "note.md", "operation": "append", "content": "new content" }
+- Subfolder note: { "vault": "vault2", "filename": "note.md", "folder": "journal/2024", "operation": "append", "content": "new content" }
+- INCORRECT: { "filename": "journal/2024/note.md" } (don't put path in filename)
+2026-02-12 01:01:32,931 - INFO -       参数: []
+2026-02-12 01:01:32,931 - INFO - 
+2026-02-12 01:01:32,931 - INFO -    4. search-vault
+2026-02-12 01:01:32,931 - INFO -       描述: Search for specific content within vault notes (NOT for listing available vaults - use the list-vaults prompt for that).
+
+This tool searches through note contents and filenames for specific text or tags:
+- Content search: { "vault": "vault1", "query": "hello world", "searchType": "content" }
+- Filename search: { "vault": "vault2", "query": "meeting-notes", "searchType": "filename" }
+- Search both: { "vault": "vault1", "query": "project", "searchType": "both" }
+- Tag search: { "vault": "vault2", "query": "tag:status/active" }
+- Search in subfolder: { "vault": "vault1", "query": "hello", "path": "journal/2024" }
+
+Note: To get a list of available vaults, use the list-vaults prompt instead of this search tool.
+2026-02-12 01:01:32,931 - INFO -       参数: ['vault', 'query', 'path', 'caseSensitive', 'searchType']
+2026-02-12 01:01:32,931 - INFO - 
+2026-02-12 01:01:32,931 - INFO -    5. move-note
+2026-02-12 01:01:32,931 - INFO -       描述: Move/rename a note while preserving links
+2026-02-12 01:01:32,931 - INFO -       参数: ['vault', 'source', 'destination']
+2026-02-12 01:01:32,931 - INFO - 
+2026-02-12 01:01:32,931 - INFO -    6. create-directory
+2026-02-12 01:01:32,931 - INFO -       描述: Create a new directory in the specified vault
+2026-02-12 01:01:32,931 - INFO -       参数: ['vault', 'path', 'recursive']
+2026-02-12 01:01:32,931 - INFO - 
+2026-02-12 01:01:32,931 - INFO -    7. delete-note
+2026-02-12 01:01:32,931 - INFO -       描述: Delete a note, moving it to .trash by default or permanently deleting if specified
+2026-02-12 01:01:32,931 - INFO -       参数: ['vault', 'path', 'reason', 'permanent']
+2026-02-12 01:01:32,931 - INFO - 
+2026-02-12 01:01:32,931 - INFO -    8. add-tags
+2026-02-12 01:01:32,931 - INFO -       描述: Add tags to notes in frontmatter and/or content.
+
+Examples:
+- Add to both locations: { "files": ["note.md"], "tags": ["status/active"] }
+- Add to frontmatter only: { "files": ["note.md"], "tags": ["project/docs"], "location": "frontmatter" }
+- Add to start of content: { "files": ["note.md"], "tags": ["type/meeting"], "location": "content", "position": "start" }
+2026-02-12 01:01:32,931 - INFO -       参数: ['vault', 'files', 'tags', 'location', 'normalize', 'position']
+2026-02-12 01:01:32,931 - INFO - 
+2026-02-12 01:01:32,931 - INFO -    9. remove-tags
+2026-02-12 01:01:32,931 - INFO -       描述: Remove tags from notes in frontmatter and/or content.
+
+Examples:
+- Simple: { "files": ["note.md"], "tags": ["project", "status"] }
+- With hierarchy: { "files": ["note.md"], "tags": ["work/active", "priority/high"] }
+- With options: { "files": ["note.md"], "tags": ["status"], "options": { "location": "frontmatter" } }
+- Pattern matching: { "files": ["note.md"], "options": { "patterns": ["status/*"] } }
+- INCORRECT: { "tags": ["#project"] } (don't include # symbol)
+2026-02-12 01:01:32,931 - INFO -       参数: ['vault', 'files', 'tags', 'options']
+2026-02-12 01:01:32,931 - INFO - 
+2026-02-12 01:01:32,931 - INFO -    10. rename-tag
+2026-02-12 01:01:32,931 - INFO -       描述: Safely renames tags throughout the vault while preserving hierarchies.
+
+Examples:
+- Simple rename: { "oldTag": "project", "newTag": "projects" }
+- Rename with hierarchy: { "oldTag": "work/active", "newTag": "projects/current" }
+- With options: { "oldTag": "status", "newTag": "state", "normalize": true, "createBackup": true }
+- INCORRECT: { "oldTag": "#project" } (don't include # symbol)
+2026-02-12 01:01:32,931 - INFO -       参数: ['vault', 'oldTag', 'newTag', 'createBackup', 'normalize', 'batchSize']
+2026-02-12 01:01:32,931 - INFO - 
+2026-02-12 01:01:32,931 - INFO -    11. read-note
+2026-02-12 01:01:32,931 - INFO -       描述: Read the content of an existing note in the vault.
+
+Examples:
+- Root note: { "vault": "vault1", "filename": "note.md" }
+- Subfolder note: { "vault": "vault1", "filename": "note.md", "folder": "journal/2024" }
+- INCORRECT: { "filename": "journal/2024/note.md" } (don't put path in filename)
+2026-02-12 01:01:32,931 - INFO -       参数: ['vault', 'filename', 'folder']
+2026-02-12 01:01:32,931 - INFO - 
+2026-02-12 01:01:32,931 - INFO - 🎉 所有测试通过！
+2026-02-12 01:01:32,937 - INFO - 🧹 服务器进程已清理
+
+🔄 开始测试...
+
+✅ 测试成功！MCP服务器可以正常调用list_tools
